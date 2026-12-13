@@ -6,5 +6,8 @@
         "repo": "YacinoBen/cpp-skills"
       }
     }
+  },
+  "enabledPlugins": {
+    "cpp-skills@yacinoben-cpp-skills": true
   }
 }
