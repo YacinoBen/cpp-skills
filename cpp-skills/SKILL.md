@@ -65,7 +65,5 @@ Consult this index and the relevant files in `references/` before writing, refac
 
 When making design, safety, performance, or compiler-flag trade-offs not explicitly detailed in a loaded reference file, ground decisions in the repository's reference sources:
 
-- **C++ Core Guidelines** & **GotW / Elements of Modern C++ Style** (safety, ownership, value semantics, idiomatic C++)
-- **C++ Best Practices** & **OpenSSF Compiler Options Hardening Guide** (defensive practices, warnings, hardening flags)
-- **C++ High Performance (2nd ed.)** (memory hierarchy, layout, allocators, cost trade-offs)
-- **cppreference** (exact ISO standard semantics and library guarantees)
+- **C++ Core Guidelines** & **GotW / Elements of Modern C++ Style** (https://isocpp.github.io/CppCoreGuidelines/) : safety, ownership, value semantics, idiomatic C++
+- **cppreference** (https://en.cppreference.com): exact ISO standard semantics and library guarantees
