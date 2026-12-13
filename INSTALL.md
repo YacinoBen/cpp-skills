@@ -1,4 +1,4 @@
-# Installation Guide — `cpp-skills`
+# Installation Guide `cpp-skills`
 
 This guide covers installing and enabling **C++ Skills (`cpp-skills`)** guidelines across supported AI assistants (**Claude Code**, **Codex**, **Gemini CLI**, and **OpenCode**), starting with a standalone **Manual Copy** step that uses only the `cpp-skills/` directory.
 
@@ -54,4 +54,24 @@ From the root of the `cpp-skills` repository, verify manifests, relative links, 
 
 ```bash
 python scripts/check.py
+```
+
+## Method 7: Submodule
+
+In your existing project:
+
+```bash
+git submodule add https://github.com/YacinoBen/cpp-skills.git cpp-skills
+```
+
+Then add this line to your `CLAUDE.md` at the project root (or to `AGENTS.md` / `GEMINI.md`, depending on your assistant):
+
+```markdown
+Before any C++ task, read and apply [cpp-skills/SKILL.md](cpp-skills/SKILL.md) and the relevant files in `cpp-skills/references/`.
+```
+
+To update:
+
+```bash
+git submodule update --remote cpp-skills
 ```
