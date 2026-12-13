@@ -68,6 +68,8 @@ Then add this line to your `CLAUDE.md` at the project root (or to `AGENTS.md` / 
 
 ```markdown
 Before any C++ task, read and apply [cpp-skills/SKILL.md](cpp-skills/SKILL.md) and the relevant files in `cpp-skills/references/`.
+
+Explain with minimal output.
 ```
 
 To update:
