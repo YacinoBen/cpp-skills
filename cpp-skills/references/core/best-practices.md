@@ -48,6 +48,17 @@ A consolidated checklist of core best practices for building safe, deterministic
 - **Predictable Control Flow**: Ensure all switch statements handle all cases explicitly (`default:` or exhaustive `enum class`), avoid `goto`, and keep cyclomatic complexity low.
 - **Compiler & Static Analysis Enforcement**: Compile with maximum warning levels treated as errors (`-Wall -Wextra -Wpedantic -Werror`) and validate compliance continuously with **Clang-Tidy** and static analyzers.
 
+## Variable Initialization Policy
+
+- **Compile-time constants** (`constexpr` or `constinit`): write the smallest fitting type explicitly and initialize with braces, for example `constexpr std::uint8_t kTarget{7};` or `constexpr std::uint16_t kLimit{1000};`.
+- **Runtime constants** (`const`, value known only at runtime): use `auto` with braces so the type follows the initializer without narrowing, for example `const auto count{read_sensor_count()};`.
+- **Mutable dynamic variables**: use `auto` with braces and keep the initializer's type, for example `auto total{0L};`.
+- **Member variables and parameters**: use an explicit type matching the domain, not `auto`, and brace-initialize in the constructor member initializer list.
+- **Type-driven literal suffixes**: when `auto` is used, the suffix sets the type so no implicit conversion occurs. Unsigned: `8u` (`unsigned int`), `8ull` (`unsigned long long`), `8uz` (`std::size_t`). Signed long: `8l`, `8ll`. Floating point: `1.0f` (`float`), `1.0` (`double`), `1.0l` (`long double`); do not mix precisions silently. Character: `'a'` (`char`), `u8'a'` (`char8_t`) only when the encoding is required.
+- **Constant type selection**: for `constexpr` integers, use `std::uint8_t` to `std::uint64_t` or `std::int8_t` to `std::int64_t` according to the known range. Use `float` for a `constexpr` value only when its precision suffices; otherwise use `double`. Use `std::size_t` for sizes, counts, and indices (for example `constexpr std::size_t kBufferSize{256};`), and `std::ptrdiff_t` for signed differences.
+- **No narrowing**: an initializer whose value does not fit the declared type must be rejected at compile time, which brace initialization enforces.
+- **Naming**: compile-time constants use `kCamelCase` (for example `kTarget`, `kMaxRetries`); runtime variables use `snake_case`; member variables keep the project's prefix or suffix.
+
 ## Annotations
 
 - **Discard Return Values (`[[nodiscard]]`)**: Annotate functions whose return value must not be ignored (`[[nodiscard]]`) so callers cannot silently drop status codes, resources, or computed results.
